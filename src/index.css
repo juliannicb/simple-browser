@@ -1,0 +1,152 @@
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.browser-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.top-bar {
+  background: #f5f5f5;
+  border-bottom: 1px solid #d1d1d1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.tabs-container {
+  display: flex;
+  background: #dee1e6;
+  padding-top: 8px;
+  padding-left: 8px;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 6px 16px;
+  background: #dee1e6;
+  margin-right: -1px; /* Overlap border */
+  border: 1px solid #ccc; /* Separator */
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  min-width: 100px;
+  max-width: 200px;
+  font-size: 12px;
+  color: #5f6368;
+  position: relative;
+}
+
+.tab:not(.active):hover {
+  background: #ebebeb;
+}
+
+.tab.active {
+  background: #f5f5f5;
+  color: #202124;
+  z-index: 1;
+}
+
+.tab-title {
+  margin-right: 8px;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.close-tab {
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+}
+.close-tab:hover {
+  background: #ccc;
+}
+
+.add-tab {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 12px;
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+}
+.add-tab:hover {
+  background-color: rgba(0,0,0,0.05);
+  border-radius: 4px;
+}
+
+.controls {
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #5f6368;
+  font-weight: bold;
+}
+.nav-btn:hover {
+  background-color: rgba(0,0,0,0.1);
+}
+
+.url-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1px solid #f1f3f4;
+  background: #f1f3f4;
+  font-size: 14px;
+  outline: none;
+}
+.url-input:focus {
+  background: #fff;
+  border: 1px solid #1a73e8;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.content-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  background: #fff;
+}
+
+webview {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+webview.hidden {
+  flex: 0 0 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+webview.visible {
+  display: flex;
+  flex: 1;
+}
